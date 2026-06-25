@@ -1,0 +1,974 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Amma's Mangalorean Basket | Mumbai Fresh Produce</title>
+  <style>
+    :root {
+      --mc-shell: #f6f9f6;
+      --mc-primary: #167c40;
+      --mc-accent: #ffd684;
+      --mc-orange: #f06d2f;
+      --mc-deep: #153624;
+      --mc-muted: #5f7a6b;
+      --mc-cream: #fff8eb;
+      --mc-surface-border: #d9e5dc;
+      --danger-bg: #fff0ed;
+      --danger-text: #b63e1c;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background: var(--mc-shell);
+      color: var(--mc-deep);
+    }
+
+    .container {
+      width: min(1200px, 94vw);
+      margin: 24px auto;
+    }
+
+    .nav {
+      background: white;
+      border: 1px solid var(--mc-surface-border);
+      border-radius: 16px;
+      padding: 16px 20px;
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .eyebrow {
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--mc-muted);
+      margin: 0 0 4px;
+      font-weight: 700;
+    }
+
+    .brand {
+      margin: 0;
+      font-size: 26px;
+    }
+
+    .brand-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand-logo {
+      height: 84px;
+      width: auto;
+      display: block;
+      border-radius: 10px;
+    }
+
+    .hero {
+      margin-top: 18px;
+      border-radius: 24px;
+      padding: 28px;
+      background: radial-gradient(circle at top left, #fff4d6, #dbf5e7 40%, #eef7ff);
+      border: 1px solid #e5eee7;
+    }
+
+    .hero h2 {
+      margin: 0;
+      font-size: clamp(28px, 4vw, 46px);
+      line-height: 1.1;
+      max-width: 760px;
+    }
+
+    .hero p {
+      max-width: 720px;
+      color: var(--mc-muted);
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: #ffffffb8;
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--mc-muted);
+      margin-bottom: 10px;
+    }
+
+    .layout {
+      margin-top: 20px;
+      display: grid;
+      grid-template-columns: 1fr 340px;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .catalog-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .filters {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      border: 1px solid var(--mc-surface-border);
+      border-radius: 999px;
+      background: white;
+      padding: 8px 12px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .filter-btn.active {
+      background: var(--mc-primary);
+      color: white;
+      border-color: var(--mc-primary);
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .card {
+      border: 1px solid var(--mc-surface-border);
+      border-radius: 16px;
+      overflow: hidden;
+      background: white;
+      box-shadow: 0 10px 30px -24px rgba(15, 64, 27, 0.65);
+      cursor: pointer;
+    }
+
+    .image {
+      height: 160px;
+      width: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .card-body {
+      padding: 12px;
+    }
+
+    .sku {
+      margin: 0;
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      color: var(--mc-muted);
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+
+    .name {
+      margin: 6px 0 2px;
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    .sub {
+      margin: 0 0 10px;
+      color: var(--mc-muted);
+      font-size: 13px;
+    }
+
+    .qty-options {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+    }
+
+    .qty-btn {
+      border: 1px solid var(--mc-surface-border);
+      border-radius: 10px;
+      background: white;
+      padding: 8px 4px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .qty-btn.active {
+      background: var(--mc-primary);
+      color: white;
+      border-color: var(--mc-primary);
+    }
+
+    .qty-btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .card-footer {
+      margin-top: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .price {
+      font-size: 20px;
+      font-weight: 800;
+      margin: 0;
+    }
+
+    .add-btn {
+      border: 0;
+      background: var(--mc-orange);
+      color: white;
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .add-btn:disabled {
+      background: #b6c7bb;
+      cursor: not-allowed;
+    }
+
+    .side {
+      border: 1px solid var(--mc-surface-border);
+      border-radius: 16px;
+      background: white;
+      padding: 14px;
+      position: sticky;
+      top: 12px;
+    }
+
+    .side h3 { margin: 0; }
+
+    .muted { color: var(--mc-muted); }
+
+    .cart-list {
+      margin-top: 12px;
+      display: grid;
+      gap: 8px;
+      max-height: 300px;
+      overflow: auto;
+    }
+
+    .cart-item {
+      border: 1px solid var(--mc-surface-border);
+      border-radius: 10px;
+      padding: 8px;
+    }
+
+    .row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .qty-step {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .qty-step button {
+      width: 26px;
+      height: 26px;
+      border: 1px solid var(--mc-surface-border);
+      border-radius: 7px;
+      background: white;
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    .link-btn {
+      border: 0;
+      background: transparent;
+      color: var(--mc-orange);
+      font-size: 12px;
+      cursor: pointer;
+      font-weight: 700;
+      padding: 0;
+    }
+
+    .summary {
+      margin-top: 10px;
+      background: var(--mc-cream);
+      border-radius: 10px;
+      padding: 10px;
+      font-size: 14px;
+    }
+
+    .cta {
+      width: 100%;
+      margin-top: 10px;
+      border: 0;
+      border-radius: 10px;
+      padding: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      background: var(--mc-primary);
+      color: white;
+    }
+
+    .cta[disabled] {
+      background: #b6c7bb;
+      cursor: not-allowed;
+    }
+
+    .panel {
+      margin-top: 18px;
+      border: 1px solid var(--mc-surface-border);
+      border-radius: 16px;
+      background: white;
+      padding: 16px;
+      display: none;
+    }
+
+    .panel.open { display: block; }
+
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 24, 14, 0.62);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      z-index: 50;
+    }
+
+    .modal.open { display: flex; }
+
+    .modal-card {
+      width: min(920px, 100%);
+      max-height: 92vh;
+      overflow: auto;
+      border-radius: 16px;
+      background: #fff;
+      border: 1px solid var(--mc-surface-border);
+      padding: 14px;
+    }
+
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .modal-close {
+      border: 1px solid var(--mc-surface-border);
+      border-radius: 10px;
+      background: white;
+      cursor: pointer;
+      width: 36px;
+      height: 36px;
+      font-size: 20px;
+      line-height: 1;
+    }
+
+    .modal-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 14px;
+    }
+
+    .modal-photo-wrap {
+      position: relative;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--mc-surface-border);
+      background: #f6f8f4;
+    }
+
+    .modal-photo {
+      width: 100%;
+      height: 360px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .carousel-nav {
+      position: absolute;
+      bottom: 10px;
+      left: 10px;
+      right: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      pointer-events: none;
+    }
+
+    .carousel-btn {
+      pointer-events: auto;
+      border: 0;
+      background: rgba(21, 54, 36, 0.88);
+      color: #fff;
+      border-radius: 999px;
+      width: 36px;
+      height: 36px;
+      cursor: pointer;
+      font-size: 20px;
+    }
+
+    .carousel-count {
+      pointer-events: auto;
+      background: rgba(255, 255, 255, 0.9);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .meta-list {
+      display: grid;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .meta-item {
+      border: 1px solid var(--mc-surface-border);
+      border-radius: 10px;
+      padding: 10px;
+      background: #fbfdf9;
+    }
+
+    .form-grid {
+      display: grid;
+      gap: 10px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .field { display: grid; gap: 6px; }
+
+    .field.full { grid-column: 1 / -1; }
+
+    label { font-size: 13px; font-weight: 600; }
+
+    input, select {
+      border: 1px solid var(--mc-surface-border);
+      border-radius: 10px;
+      padding: 10px;
+      font-size: 14px;
+    }
+
+    .slot-options {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .slot {
+      border: 1px solid var(--mc-surface-border);
+      border-radius: 10px;
+      padding: 10px;
+      cursor: pointer;
+      background: white;
+    }
+
+    .slot.active {
+      border-color: var(--mc-primary);
+      background: #effaf4;
+    }
+
+    .error {
+      margin-top: 10px;
+      background: var(--danger-bg);
+      color: var(--danger-text);
+      border-radius: 10px;
+      padding: 9px;
+      font-size: 13px;
+      display: none;
+    }
+
+    .success {
+      margin-top: 10px;
+      border-radius: 10px;
+      background: #eaf8f0;
+      color: var(--mc-primary);
+      padding: 10px;
+      font-size: 13px;
+      display: none;
+      font-weight: 700;
+    }
+
+    @media (max-width: 1080px) {
+      .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .layout { grid-template-columns: 1fr; }
+      .side { position: static; }
+    }
+
+    @media (max-width: 640px) {
+      .nav { padding: 12px; }
+      .brand-wrap { gap: 8px; }
+      .brand-logo { height: 56px; }
+      .brand { font-size: 22px; }
+      .hero { padding: 18px; }
+      .cards { grid-template-columns: 1fr; }
+      .form-grid { grid-template-columns: 1fr; }
+      .slot-options { grid-template-columns: 1fr; }
+      .modal-grid { grid-template-columns: 1fr; }
+      .modal-photo { height: 250px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="nav">
+      <div>
+        <p class="eyebrow">Mumbai Fresh Delivery</p>
+        <div class="brand-wrap">
+          <img class="brand-logo" src="./assets/logos/ammas-mangalorean-basket.png" alt="Amma's Mangalorean Basket logo" />
+          <h1 class="brand">Amma's Mangalorean Basket</h1>
+        </div>
+      </div>
+      <p class="muted" style="margin: 0; font-size: 13px; font-weight: 600;">Mumbai only | Premium seasonal fruits | Freshly harvested</p>
+    </header>
+
+    <section class="hero">
+      <span class="pill">Fresh Produce Booking</span>
+      <h2>Premium seasonal fruits with a Mangalorean mother's care</h2>
+      <p>Every order is handled with care so seasonal fruits reach you fresh, full of life, and straight from trusted farmers in our network to your Mumbai home.</p>
+    </section>
+
+    <section class="layout">
+      <div>
+        <div class="catalog-head">
+          <h2 style="margin: 0;">Today's Menu</h2>
+          <div class="filters">
+            <button class="filter-btn active" data-filter="all">All Seasonal</button>
+            <button class="filter-btn" data-filter="fruit">Fruits</button>
+          </div>
+        </div>
+        <div id="cards" class="cards"></div>
+      </div>
+
+      <aside class="side">
+        <div class="row">
+          <h3>Your Basket</h3>
+          <p id="packCount" class="muted" style="margin: 0; font-size: 13px;">0 packs</p>
+        </div>
+        <div id="cartList" class="cart-list"></div>
+
+        <div class="summary">
+          <div class="row"><span>Subtotal</span><strong id="subtotal">₹0</strong></div>
+          <p class="muted" style="margin: 6px 0 0; font-size: 12px;">Shipping calculated at checkout.</p>
+        </div>
+
+        <button id="checkoutBtn" class="cta" disabled>Continue to Checkout</button>
+      </aside>
+    </section>
+
+    <section id="checkoutPanel" class="panel">
+      <h3 style="margin-top: 0;">Checkout (Mumbai only)</h3>
+      <form id="checkoutForm" class="form-grid">
+        <div class="field full">
+          <label for="fullName">Full Name</label>
+          <input id="fullName" required />
+        </div>
+
+        <div class="field">
+          <label for="phone">Mobile Number</label>
+          <input id="phone" required placeholder="10-digit number" />
+        </div>
+
+        <div class="field">
+          <label for="pincode">Pincode (Mumbai only)</label>
+          <input id="pincode" required placeholder="400001" />
+        </div>
+
+        <div class="field full">
+          <label for="address">Address</label>
+          <input id="address" required placeholder="Flat / Building / Street" />
+        </div>
+
+        <div class="slot-options">
+          <button type="button" class="slot active" data-slot="morning">
+            <strong>Morning Dispatch</strong><br/>
+            <span class="muted" style="font-size: 12px;">8:00 AM - 12:00 PM</span>
+          </button>
+          <button type="button" class="slot" data-slot="evening">
+            <strong>Evening Dispatch</strong><br/>
+            <span class="muted" style="font-size: 12px;">4:00 PM - 8:00 PM</span>
+          </button>
+        </div>
+
+        <div class="field full" style="background: var(--mc-cream); border-radius: 10px; padding: 10px;">
+          <div class="row"><span>Subtotal</span><strong id="checkoutSubtotal">₹0</strong></div>
+          <div class="row"><span>Estimated Shipping</span><strong id="checkoutShipping">₹0</strong></div>
+          <div class="row" style="margin-top: 4px;"><span>Total</span><strong id="checkoutTotal">₹0</strong></div>
+        </div>
+
+        <div class="field full">
+          <button class="cta" type="submit">Place Booking (Payment Later)</button>
+        </div>
+      </form>
+
+      <div id="errorBox" class="error"></div>
+      <div id="successBox" class="success"></div>
+    </section>
+  </div>
+
+  <section id="productModal" class="modal" aria-hidden="true">
+    <article class="modal-card">
+      <div class="modal-head">
+        <div>
+          <p class="eyebrow" style="margin-bottom:2px;">Product Details</p>
+          <h3 id="modalName" style="margin:0;"></h3>
+        </div>
+        <button id="modalCloseBtn" class="modal-close" type="button" aria-label="Close">×</button>
+      </div>
+      <div class="modal-grid">
+        <div class="modal-photo-wrap">
+          <img id="modalPhoto" class="modal-photo" src="" alt="" />
+          <div class="carousel-nav">
+            <button class="carousel-btn" data-modal-prev type="button" aria-label="Previous photo">‹</button>
+            <span id="modalPhotoCount" class="carousel-count"></span>
+            <button class="carousel-btn" data-modal-next type="button" aria-label="Next photo">›</button>
+          </div>
+        </div>
+        <div>
+          <p id="modalTagline" class="muted" style="margin-top:0;"></p>
+          <div class="meta-list">
+            <div class="meta-item">
+              <strong>Source</strong>
+              <p id="modalOrigin" style="margin:6px 0 0;" class="muted"></p>
+            </div>
+            <div class="meta-item">
+              <strong>Freshness</strong>
+              <p id="modalFreshness" style="margin:6px 0 0;" class="muted"></p>
+            </div>
+            <div class="meta-item">
+              <strong>Delivery Promise</strong>
+              <p style="margin:6px 0 0;" class="muted">Harvested via trusted farmer network and dispatched for same-day Mumbai delivery slots.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <script>
+    const QUANTITY_OPTIONS = ["500g", "1kg", "2kg", "3kg"];
+    const products = [
+      { id: "p-rambutan", sku: "MC-FR-RAM-01", name: "Rambutan", category: "fruit", image: "./assets/images/rambutan.jpg", photos: ["./assets/images/rambutan.jpg", "./assets/images/rambutan-2.jpg"], origin: "Puttur and Beltangady farmer network, Dakshina Kannada, Karnataka", freshness: "Harvested and packed within 4-6 hours before dispatch.", unitLabel: "Tropical and fresh", prices: { "500g": 120, "1kg": 230, "2kg": 445, "3kg": 650 } },
+      { id: "p-mangosteen", sku: "MC-FR-MGS-02", name: "Mango Stain", category: "fruit", image: "./assets/images/mango-stain.jpg", photos: ["./assets/images/mango-stain.jpg", "./assets/images/mango-stain-2.jpg"], origin: "Coastal sourcing partners near Udupi and Mangalore belt", freshness: "Selected same day and shipped in the next dispatch window.", unitLabel: "Seasonal premium fruit", prices: { "500g": 140, "1kg": 270, "2kg": 520, "3kg": 760 } },
+      { id: "p-avocado", sku: "MC-FR-AVO-03", name: "Avocado", category: "fruit", image: "./assets/images/avocado.jpg", photos: ["./assets/images/avocado.jpg", "./assets/images/avocado-2.jpg"], origin: "Hill-side farm partners in Chikkamagaluru and Kodagu", freshness: "Hand-sorted and moved to cold chain on harvest day.", unitLabel: "Creamy and ripe", prices: { "500g": 130, "1kg": 250, "2kg": 485, "3kg": 710 } },
+      { id: "p-strawberry", sku: "MC-FR-STR-04", name: "Strawberry (Coming Soon!)", category: "fruit", image: "./assets/images/strawberry.jpg", photos: ["./assets/images/strawberry.jpg", "./assets/images/strawberry-2.jpg"], origin: "Seasonal procurement from highland farms in Maharashtra", freshness: "Will launch with same-day dispatch freshness standards.", unitLabel: "Coming soon!", prices: { "500g": 0, "1kg": 0, "2kg": 0, "3kg": 0 }, comingSoon: true },
+      { id: "p-grapes", sku: "MC-FR-GRP-05", name: "Grapes", category: "fruit", image: "./assets/images/grapes.jpg", photos: ["./assets/images/grapes.jpg", "./assets/images/grapes-2.jpg"], origin: "Nashik vineyard network curated for table grapes", freshness: "Picked at dawn and packed for same-day Mumbai slots.", unitLabel: "Sweet table grapes", prices: { "500g": 75, "1kg": 145, "2kg": 280, "3kg": 410 } },
+      { id: "p-jamun", sku: "MC-FR-JAM-06", name: "Jamun", category: "fruit", image: "./assets/images/jamun.jpg", photos: ["./assets/images/jamun.jpg", "./assets/images/jamun-2.jpg"], origin: "Seasonal jamun growers around coastal Karnataka belt", freshness: "Harvested in small batches and dispatched within hours.", unitLabel: "Seasonal Indian fruit", prices: { "500g": 95, "1kg": 185, "2kg": 355, "3kg": 520 } },
+      { id: "p-lychee", sku: "MC-FR-LYC-07", name: "Lychee", category: "fruit", image: "./assets/images/lychee.jpg", photos: ["./assets/images/lychee.jpg", "./assets/images/lychee-2.jpg"], origin: "Partner orchards with controlled seasonal sourcing", freshness: "Pre-cooled after harvest and packed for fast delivery.", unitLabel: "Juicy and aromatic", prices: { "500g": 110, "1kg": 210, "2kg": 405, "3kg": 595 } },
+      { id: "p-mango", sku: "MC-FR-MNG-08", name: "Mango", category: "fruit", image: "./assets/images/mango.jpg", photos: ["./assets/images/mango.jpg", "./assets/images/mango-2.jpg"], origin: "Ratnagiri and coastal Konkan Alphonso partners", freshness: "Harvest lot-tracked and moved in same-day dispatch cycles.", unitLabel: "Fresh Alphonso lot", prices: { "500g": 100, "1kg": 195, "2kg": 375, "3kg": 550 } },
+      { id: "p-mango-pulp", sku: "MC-FR-MPL-09", name: "Mango Pulp", category: "fruit", image: "./assets/images/mango-pulp.jpg", photos: ["./assets/images/mango-pulp.jpg", "./assets/images/mango-pulp-2.jpg"], origin: "Prepared from same-day ripe mango lots from partner farms", freshness: "Pulped fresh and dispatched in refrigerated handling.", unitLabel: "Ready-to-use pulp", prices: { "500g": 85, "1kg": 165, "2kg": 320, "3kg": 470 } },
+      { id: "p-strawberry-jam", sku: "MC-FR-SJM-10", name: "Strawberry Jam", category: "fruit", image: "./assets/images/strawberry-jam.jpg", photos: ["./assets/images/strawberry-jam.jpg", "./assets/images/strawberry-jam-2.jpg"], origin: "Small-batch kitchen prep from farm strawberries", freshness: "Cooked in small batches and sealed for quick rotation.", unitLabel: "Artisan preserve", prices: { "500g": 90, "1kg": 175, "2kg": 340, "3kg": 500 } }
+    ];
+
+    let activeFilter = "all";
+    const selectedOptions = Object.fromEntries(products.map((p) => [p.id, "500g"]));
+    const cart = [];
+    let selectedSlot = "morning";
+
+    const cardsEl = document.getElementById("cards");
+    const cartListEl = document.getElementById("cartList");
+    const packCountEl = document.getElementById("packCount");
+    const subtotalEl = document.getElementById("subtotal");
+    const checkoutBtn = document.getElementById("checkoutBtn");
+    const checkoutPanel = document.getElementById("checkoutPanel");
+    const checkoutSubtotalEl = document.getElementById("checkoutSubtotal");
+    const checkoutShippingEl = document.getElementById("checkoutShipping");
+    const checkoutTotalEl = document.getElementById("checkoutTotal");
+    const errorBox = document.getElementById("errorBox");
+    const successBox = document.getElementById("successBox");
+    const productModal = document.getElementById("productModal");
+    const modalName = document.getElementById("modalName");
+    const modalTagline = document.getElementById("modalTagline");
+    const modalOrigin = document.getElementById("modalOrigin");
+    const modalFreshness = document.getElementById("modalFreshness");
+    const modalPhoto = document.getElementById("modalPhoto");
+    const modalPhotoCount = document.getElementById("modalPhotoCount");
+    const modalCloseBtn = document.getElementById("modalCloseBtn");
+
+    let modalProduct = null;
+    let modalPhotoIndex = 0;
+
+    function isMumbaiPincode(value) {
+      return /^400\d{3}$/.test(String(value).trim());
+    }
+
+    function shippingEstimate(totalPacks, slot) {
+      const base = 35;
+      const packCost = totalPacks * 8;
+      const slotCost = slot === "evening" ? 10 : 0;
+      return base + packCost + slotCost;
+    }
+
+    function getSubtotal() {
+      return cart.reduce((sum, item) => sum + item.price * item.packs, 0);
+    }
+
+    function getTotalPacks() {
+      return cart.reduce((sum, item) => sum + item.packs, 0);
+    }
+
+    function renderCards() {
+      const list = activeFilter === "all" ? products : products.filter((p) => p.category === activeFilter);
+
+      cardsEl.innerHTML = list.map((product) => {
+        const selected = selectedOptions[product.id] || "500g";
+        return `
+          <article class="card" data-open-product-id="${product.id}">
+            <img class="image" src="${product.image}" alt="${product.name}" />
+            <div class="card-body">
+              <p class="sku">${product.sku}</p>
+              <h3 class="name">${product.name}</h3>
+              <p class="sub">${product.unitLabel}</p>
+              <div class="qty-options">
+                ${QUANTITY_OPTIONS.map((opt) => `
+                  <button class="qty-btn ${selected === opt ? "active" : ""}" data-product-id="${product.id}" data-qty="${opt}" ${product.comingSoon ? "disabled" : ""}>${opt}</button>
+                `).join("")}
+              </div>
+              <div class="card-footer">
+                <p class="price">${product.comingSoon ? "Coming Soon!" : `₹${product.prices[selected]}`}</p>
+                <button class="add-btn" data-add-product-id="${product.id}" ${product.comingSoon ? "disabled" : ""}>${product.comingSoon ? "Not Available" : "Add to Cart"}</button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function renderModalPhoto() {
+      if (!modalProduct) return;
+      const photos = modalProduct.photos && modalProduct.photos.length ? modalProduct.photos : [modalProduct.image];
+      const total = photos.length;
+      modalPhoto.src = photos[modalPhotoIndex];
+      modalPhoto.alt = `${modalProduct.name} photo ${modalPhotoIndex + 1}`;
+      modalPhotoCount.textContent = `${modalPhotoIndex + 1} / ${total}`;
+    }
+
+    function openProductModal(productId) {
+      const product = products.find((p) => p.id === productId);
+      if (!product) return;
+      modalProduct = product;
+      modalPhotoIndex = 0;
+      modalName.textContent = product.name;
+      modalTagline.textContent = product.unitLabel;
+      modalOrigin.textContent = product.origin || "From trusted partner farms";
+      modalFreshness.textContent = product.freshness || "Freshly handled for same-day dispatch.";
+      renderModalPhoto();
+      productModal.classList.add("open");
+      productModal.setAttribute("aria-hidden", "false");
+    }
+
+    function closeProductModal() {
+      productModal.classList.remove("open");
+      productModal.setAttribute("aria-hidden", "true");
+      modalProduct = null;
+    }
+
+    function renderCart() {
+      if (cart.length === 0) {
+        cartListEl.innerHTML = "<p class='muted' style='font-size:13px;'>Cart is empty. Add premium seasonal fruits to continue.</p>";
+      } else {
+        cartListEl.innerHTML = cart.map((item) => `
+          <div class="cart-item">
+            <div class="row">
+              <strong style="font-size:14px;">${item.name}</strong>
+              <button class="link-btn" data-remove-id="${item.id}">Remove</button>
+            </div>
+            <div class="row" style="margin-top:5px;">
+              <span class="muted" style="font-size:12px;">${item.qty} · ₹${item.price}</span>
+              <div class="qty-step">
+                <button data-step-id="${item.id}" data-step="-1">-</button>
+                <strong>${item.packs}</strong>
+                <button data-step-id="${item.id}" data-step="1">+</button>
+              </div>
+            </div>
+          </div>
+        `).join("");
+      }
+
+      const subtotal = getSubtotal();
+      const packs = getTotalPacks();
+      subtotalEl.textContent = `₹${subtotal}`;
+      packCountEl.textContent = `${packs} packs`;
+      checkoutBtn.disabled = cart.length === 0;
+      updateCheckoutSummary();
+    }
+
+    function updateCheckoutSummary() {
+      const subtotal = getSubtotal();
+      const packs = getTotalPacks();
+      const shipping = shippingEstimate(packs, selectedSlot);
+      checkoutSubtotalEl.textContent = `₹${subtotal}`;
+      checkoutShippingEl.textContent = `₹${shipping}`;
+      checkoutTotalEl.textContent = `₹${subtotal + shipping}`;
+    }
+
+    function addToCart(productId) {
+      const product = products.find((p) => p.id === productId);
+      if (!product || product.comingSoon) return;
+      const qty = selectedOptions[product.id] || "500g";
+      const itemId = `${product.id}-${qty}`;
+      const existing = cart.find((c) => c.id === itemId);
+
+      if (existing) {
+        existing.packs += 1;
+      } else {
+        cart.push({
+          id: itemId,
+          productId: product.id,
+          name: product.name,
+          qty,
+          price: product.prices[qty],
+          packs: 1,
+        });
+      }
+
+      renderCart();
+    }
+
+    document.addEventListener("click", (e) => {
+      const target = e.target;
+      const modalCard = target.closest(".modal-card");
+      if (target === productModal && !modalCard) {
+        closeProductModal();
+      }
+
+      if (target.matches(".filter-btn")) {
+        activeFilter = target.getAttribute("data-filter");
+        document.querySelectorAll(".filter-btn").forEach((btn) => btn.classList.remove("active"));
+        target.classList.add("active");
+        renderCards();
+      }
+
+      if (target.matches(".qty-btn")) {
+        const productId = target.getAttribute("data-product-id");
+        const qty = target.getAttribute("data-qty");
+        selectedOptions[productId] = qty;
+        renderCards();
+      }
+
+      if (target.matches(".add-btn")) {
+        addToCart(target.getAttribute("data-add-product-id"));
+      }
+
+      if (target.matches("[data-modal-prev]") && modalProduct) {
+        const photos = modalProduct.photos && modalProduct.photos.length ? modalProduct.photos : [modalProduct.image];
+        modalPhotoIndex = (modalPhotoIndex - 1 + photos.length) % photos.length;
+        renderModalPhoto();
+      }
+
+      if (target.matches("[data-modal-next]") && modalProduct) {
+        const photos = modalProduct.photos && modalProduct.photos.length ? modalProduct.photos : [modalProduct.image];
+        modalPhotoIndex = (modalPhotoIndex + 1) % photos.length;
+        renderModalPhoto();
+      }
+
+      if (target.matches("[data-remove-id]")) {
+        const id = target.getAttribute("data-remove-id");
+        const idx = cart.findIndex((c) => c.id === id);
+        if (idx !== -1) cart.splice(idx, 1);
+        renderCart();
+      }
+
+      if (target.matches("[data-step-id]")) {
+        const id = target.getAttribute("data-step-id");
+        const step = Number(target.getAttribute("data-step"));
+        const item = cart.find((c) => c.id === id);
+        if (!item) return;
+        item.packs = Math.max(1, item.packs + step);
+        renderCart();
+      }
+
+      if (target.matches(".slot")) {
+        selectedSlot = target.getAttribute("data-slot");
+        document.querySelectorAll(".slot").forEach((btn) => btn.classList.remove("active"));
+        target.classList.add("active");
+        updateCheckoutSummary();
+      }
+
+      const card = target.closest("[data-open-product-id]");
+      if (
+        card &&
+        !target.closest(".qty-options") &&
+        !target.closest(".add-btn") &&
+        !target.closest(".qty-step")
+      ) {
+        openProductModal(card.getAttribute("data-open-product-id"));
+      }
+    });
+
+    modalCloseBtn.addEventListener("click", closeProductModal);
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        closeProductModal();
+      }
+    });
+
+    checkoutBtn.addEventListener("click", () => {
+      checkoutPanel.classList.add("open");
+      checkoutPanel.scrollIntoView({ behavior: "smooth", block: "start" });
+      errorBox.style.display = "none";
+      successBox.style.display = "none";
+      updateCheckoutSummary();
+    });
+
+    document.getElementById("checkoutForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+
+      const phone = document.getElementById("phone").value.trim();
+      const pincode = document.getElementById("pincode").value.trim();
+
+      if (!/^\d{10}$/.test(phone)) {
+        errorBox.textContent = "Please enter a valid 10-digit mobile number.";
+        errorBox.style.display = "block";
+        successBox.style.display = "none";
+        return;
+      }
+
+      if (!isMumbaiPincode(pincode)) {
+        errorBox.textContent = "Delivery is available only in Mumbai pincodes (400xxx).";
+        errorBox.style.display = "block";
+        successBox.style.display = "none";
+        return;
+      }
+
+      const orderRef = `MC-${String(Date.now()).slice(-7)}`;
+      errorBox.style.display = "none";
+      successBox.textContent = `Booking placed successfully. Order reference: ${orderRef}. Payment integration will be added next phase.`;
+      successBox.style.display = "block";
+
+      cart.splice(0, cart.length);
+      renderCart();
+      document.getElementById("checkoutForm").reset();
+      selectedSlot = "morning";
+      document.querySelectorAll(".slot").forEach((btn) => btn.classList.remove("active"));
+      document.querySelector('.slot[data-slot="morning"]').classList.add("active");
+      updateCheckoutSummary();
+    });
+
+    renderCards();
+    renderCart();
+  </script>
+</body>
+</html>

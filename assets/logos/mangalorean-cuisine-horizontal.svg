@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="260" viewBox="0 0 920 260" role="img" aria-labelledby="title desc">
+  <title id="title">Mangalorean Cuisine Horizontal Logo</title>
+  <desc id="desc">Warm organic logo for Mangalorean Cuisine with farm fresh Mumbai delivery tone.</desc>
+  <defs>
+    <linearGradient id="leafGradient" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#6D9B42"/>
+      <stop offset="100%" stop-color="#3F6B2A"/>
+    </linearGradient>
+    <linearGradient id="sunGradient" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F5B462"/>
+      <stop offset="100%" stop-color="#E18A3A"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="920" height="260" rx="28" fill="#FFF7ED"/>
+
+  <g transform="translate(36 30)">
+    <circle cx="96" cy="100" r="78" fill="#FDE8D0"/>
+    <circle cx="96" cy="100" r="63" fill="#FFF2E2" stroke="#EFCB9E" stroke-width="4"/>
+
+    <circle cx="96" cy="92" r="28" fill="url(#sunGradient)" opacity="0.95"/>
+
+    <path d="M44 128 C63 105, 82 103, 97 122 C111 141, 132 147, 149 124" fill="none" stroke="#8E5A2B" stroke-width="6" stroke-linecap="round"/>
+
+    <path d="M55 92 C68 72, 89 68, 105 83 C86 87, 72 94, 55 92 Z" fill="url(#leafGradient)"/>
+    <path d="M137 93 C120 72, 102 67, 86 80 C104 86, 121 94, 137 93 Z" fill="url(#leafGradient)"/>
+
+    <circle cx="96" cy="100" r="74" fill="none" stroke="#D5A878" stroke-width="4" stroke-dasharray="3 10"/>
+  </g>
+
+  <g transform="translate(224 56)">
+    <text x="0" y="68" font-family="Georgia, 'Times New Roman', serif" font-size="62" font-weight="700" fill="#7A3E16" letter-spacing="1.2">Mangalorean</text>
+    <text x="2" y="128" font-family="Georgia, 'Times New Roman', serif" font-size="56" font-weight="700" fill="#9A5626" letter-spacing="0.9">Cuisine</text>
+
+    <rect x="2" y="148" width="620" height="2" fill="#D7B08B"/>
+
+    <text x="2" y="186" font-family="Verdana, Arial, sans-serif" font-size="25" font-weight="600" fill="#476A2D" letter-spacing="1.3">ORGANIC | FARM FRESH | MUMBAI DELIVERY</text>
+    <text x="2" y="214" font-family="Verdana, Arial, sans-serif" font-size="20" fill="#7C5A3B" letter-spacing="0.8">Home-style Mangalorean flavors, crafted with care</text>
+  </g>
+</svg>
