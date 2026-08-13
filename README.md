@@ -1,36 +1,33 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Amma's Mangalorean Basket
 
-## Getting Started
+Static prototype and planning repository for Amma's Mangalorean Basket.
 
-First, run the development server:
+## Links
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+- GitHub: https://github.com/sidharthn290-eng/ammas-mangalorean-basket
+- Live prototype: https://sidharthn290-eng.github.io/ammas-mangalorean-basket/
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Current State
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+This repository keeps the current static HTML prototype, brand/logo assets, product image assets, and the Bagisto implementation plan.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+The planned production direction is a self-hosted Bagisto ecommerce system with:
 
-## Learn More
+- Public storefront
+- Admin panel
+- Product/category management
+- Inventory
+- Orders
+- Customer details
+- Mumbai delivery rules
+- Payment and shipping integrations later
 
-To learn more about Next.js, take a look at the following resources:
+See [BAGISTO_FULL_BUILD_PLAN.md](BAGISTO_FULL_BUILD_PLAN.md) for the detailed plan.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Current Files To Keep
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- `index.html` - current public prototype and GitHub Pages entry point
+- `assets/logos/ammas-mangalorean-basket.png` - approved brand logo
+- `assets/images/*.jpg` - current product image assets
+- `.nojekyll` - GitHub Pages static hosting config
+- `BAGISTO_FULL_BUILD_PLAN.md` - implementation plan
