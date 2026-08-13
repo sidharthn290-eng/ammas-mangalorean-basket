@@ -39,3 +39,7 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# local full ecommerce evaluation install
+# This contains nested Git repos, generated vendor files, Docker data, and DB state.
+/bagisto-store/

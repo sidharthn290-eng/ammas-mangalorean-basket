@@ -34,6 +34,29 @@ Medusa remains a possible alternative if the project later needs a TypeScript-fi
 
 Goal: prove that Bagisto can support the store operations locally before customization.
 
+Status as of 2026-08-13:
+
+- Bagisto Docker setup installed locally in `C:\Users\Siddharth naik\mangalorean-cuisine-store\bagisto-store`.
+- Runtime selected: Nginx + PHP-FPM.
+- Bagisto application installed in `bagisto-store\workspace\bagisto`.
+- Bagisto version checked out by the official setup flow: `v2.4.7`.
+- Docker services running locally: Nginx/PHP, MySQL 8.0, phpMyAdmin, Mailpit.
+- Admin user exists: `admin@example.com`.
+- Local Nginx FastCGI timeout increased to `300s` because Bagisto is slow on Windows bind-mounted files.
+- `APP_DEBUG=false` set for local inspection.
+
+Tested local URLs:
+
+- `http://localhost` - storefront, HTTP 200 after warm-up.
+- `http://localhost/admin/login` - admin login, HTTP 200.
+- `http://localhost/customer/register` - customer registration, HTTP 200.
+- `http://localhost:3030` - phpMyAdmin, HTTP 200.
+- `http://localhost:8025` - Mailpit, HTTP 200.
+
+Performance note:
+
+The local Bagisto app works, but on Docker Desktop with Windows bind mounts the first storefront/admin requests are slow, measured roughly between 59 and 82 seconds during validation. This is acceptable for first local evaluation but should be improved before serious development, either by moving the Bagisto app into WSL/Linux filesystem or by changing Docker volume strategy.
+
 Tasks:
 
 - Install Bagisto locally.
@@ -48,11 +71,11 @@ Tasks:
 
 Acceptance criteria:
 
-- Storefront works locally.
-- Admin works locally.
-- Product creation works.
-- Order placement works.
-- Order tracking/status update works.
+- Storefront works locally. Status: passed basic HTTP check.
+- Admin works locally. Status: passed admin login page HTTP check.
+- Product creation works. Status: not tested yet.
+- Order placement works. Status: not tested yet.
+- Order tracking/status update works. Status: not tested yet.
 
 ## Phase 2 - Brand Setup
 
